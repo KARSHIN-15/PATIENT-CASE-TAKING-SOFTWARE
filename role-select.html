@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Role Selection | Patient Case Taking — OPD & Clinical Intake Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #059669;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+    }
+    .abdm-tag {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    .emergency-badge {
+      background: #dc2626;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+    .hero h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.5;
+    }
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) {
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(15, 76, 129, 0.12);
+      border-color: var(--accent);
+    }
+    .role-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      background: #e0f2fe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+    .role-card h2 {
+      font-size: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .role-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .role-features {
+      list-style: none;
+      margin-bottom: 22px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .role-features li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: 700;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px 16px;
+      border-radius: 6px;
+      font-size: 0.96rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+    .btn-navy {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-navy:hover {
+      background: #0a365c;
+    }
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — Clinical Intake Portal</div>
+    <div class="header-meta">
+      <span class="abdm-tag">ABDM &amp; DPDP 2023 Compliant</span>
+      <span class="emergency-badge">Emergency: 108 | Triage Desk</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Select Your Hospital Workspace</h1>
+      <p>AI-Assisted Pre-Consultation Clinical Intake, Triage Prioritization, and Electronic Health Record Portal</p>
+    </section>
+
+    <section class="role-grid">
+      <!-- Patient Portal -->
+      <article class="role-card">
+        <div>
+          <div class="role-icon">🧑‍⚕️</div>
+          <h2>Patient &amp; Caregiver Portal</h2>
+          <p>Register for OPD consultation, describe symptoms via voice or touch, and upload past prescriptions or lab reports.</p>
+          <ul class="role-features">
+            <li>ABHA ID / Mobile OTP Sign-In</li>
+            <li>Multi-Specialty OPD Selection</li>
+            <li>Multilingual Voice &amp; Touch Intake</li>
+            <li>Revocable DPDP Data Consent</li>
+          </ul>
+        </div>
+        <button class="btn btn-primary" onclick="selectRole('patient', 'patient-login.html')">
+          Continue as Patient →
+        </button>
+      </article>
+
+      <!-- Doctor / Specialist Portal -->
+      <article class="role-card">
+        <div>
+          <div class="role-icon">🩺</div>
+          <h2>Physician &amp; Specialist Portal</h2>
+          <p>Review structured pre-consultation briefs, triage red-flag alerts, vitals, and issue digital e-prescriptions.</p>
+          <ul class="role-features">
+            <li>Live OPD Triage Queue &amp; Red Flags</li>
+            <li>AI-Structured SOAP Case Summaries</li>
+            <li>Clinical Calculators &amp; Lab Orders</li>
+            <li>Printable Rx &amp; Discharge Brief</li>
+          </ul>
+        </div>
+        <button class="btn btn-navy" onclick="selectRole('doctor', 'doctor-login.html')">
+          Continue as Doctor →
+        </button>
+      </article>
+
+      <!-- OPD Triage Nurse / Front Desk -->
+      <article class="role-card">
+        <div>
+          <div class="role-icon">📋</div>
+          <h2>OPD Nurse / Triage Desk</h2>
+          <p>Assist walk-in patients with registration, record baseline vital signs, and scan paper diagnostic records.</p>
+          <ul class="role-features">
+            <li>Assisted Walk-In Patient Intake</li>
+            <li>Vitals Entry (BP, SpO2, Pulse, Temp)</li>
+            <li>Prescription &amp; Lab Report OCR Scan</li>
+          </ul>
+        </div>
+        <button class="btn btn-outline" onclick="selectRole('triage', 'case-intake.html')">
+          Open Triage Intake Desk →
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Patient Case Taking Digital Health System • Pre-Consultation Clinical Decision Support Prototype
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    function selectRole(role, targetUrl) {
+      localStorage.setItem('selectedRole', role);
+      window.location.href = targetUrl;
+    }
+  </script>
+</body>
+</html>
