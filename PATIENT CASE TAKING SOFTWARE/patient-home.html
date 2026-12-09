@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Home | AYUSH CASE-AI (SIH26047)</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <style>
+    :root {
+      --brand-navy: #0a192f;
+      --brand-green: #0d9488;
+      --border-soft: #e2e8f0;
+    }
+
+    body {
+      background-color: #f1f5f9;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      margin: 0;
+      min-height: 100vh;
+    }
+
+    .top-navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 14px 32px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand-pill {
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 0.9rem;
+      color: var(--brand-navy);
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      padding: 5px 14px;
+      border-radius: 50px;
+    }
+
+    .nav-tab-btn {
+      border: none;
+      background: transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #64748b;
+      padding: 8px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: 0.15s;
+    }
+
+    .nav-tab-btn:hover,
+    .nav-tab-btn.active {
+      background: #f1f5f9;
+      color: var(--brand-navy);
+    }
+
+    .workspace-wrap {
+      max-width: 1180px;
+      margin: 28px auto;
+      padding: 0 24px;
+    }
+
+    .search-pill {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    }
+
+    .search-pill input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.95rem;
+    }
+
+    /* Pastel Action Cards */
+    .pastel-tile {
+      border-radius: 18px;
+      padding: 18px;
+      height: 122px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      border: 1px solid rgba(15, 23, 42, 0.05);
+    }
+
+    .pastel-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+    }
+
+    .tile-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      line-height: 1.3;
+      color: #0f172a;
+    }
+
+    .tile-icon {
+      align-self: flex-end;
+      font-size: 1.9rem;
+    }
+
+    .bg-pastel-yellow { background-color: #fef3c7; }
+    .bg-pastel-orange { background-color: #ffedd5; }
+    .bg-pastel-green  { background-color: #dcfce7; }
+    .bg-pastel-blue   { background-color: #dbeafe; }
+    .bg-pastel-purple { background-color: #f3e8ff; }
+    .bg-pastel-pink   { background-color: #fce7f3; }
+
+    /* Specialty Grid Cards */
+    .specialty-panel {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .specialty-card {
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.16s;
+      height: 100%;
+    }
+
+    .specialty-card:hover {
+      border-color: var(--brand-green);
+      background: #f0fdfa;
+      transform: translateY(-2px);
+    }
+
+    .spec-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-top: 10px;
+      color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Landscape Header -->
+  <header class="top-navbar">
+    <div class="container-fluid d-flex flex-wrap justify-content-between align-items-center gap-3" style="max-width: 1180px;">
+      <div class="d-flex align-items-center gap-3">
+        <a href="role-select.html" class="text-dark fs-4 text-decoration-none" title="Switch Role">
+          <i class="bi bi-list"></i>
+        </a>
+        <span class="fw-bold fs-5">Hello <small class="fs-6">▾</small></span>
+        <span class="brand-pill d-none d-md-inline-block">PATIENT CASE TAKING •</span>
+      </div>
+<br>
+<br>
+      <!-- Landscape Navigation Bar -->
+      <div class="d-flex align-items-center gap-1">
+        <a href="patient-home.html" class="nav-tab-btn active">
+          <i class="bi bi-house-door-fill text-danger me-1"></i> Home
+        </a>
+        <a href="my-records.html" class="nav-tab-btn">
+  <i class="bi bi-heart-fill text-danger me-1"></i> My Records
+</a>
+
+        <a href="case-intake.html" class="nav-tab-btn">
+          <i class="bi bi-heart-fill text-danger me-1"></i> Records / AI Intake
+        </a>
+        <a href="case-intake.html?stream=Telemed" class="nav-tab-btn">
+          <i class="bi bi-camera-video-fill text-secondary me-1"></i> Telemed
+        </a>
+        <button class="nav-tab-btn" onclick="alert('ABHA ID: 91-4829-1047-3321 | DPDP Consent Verified')">
+          <i class="bi bi-wallet2 text-warning me-1"></i> Wallet / ABHA
+        </button>
+        <div class="ms-2">
+          <i class="bi bi-bell-fill fs-5 text-warning"></i>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Landscape Content -->
+  <main class="workspace-wrap">
+    <!-- Search Bar -->
+    <div class="search-pill mb-4">
+      <i class="bi bi-search text-primary fs-5"></i>
+      <input type="text" placeholder="Search by Clinic, AYUSH Specialty, or Doctor..." />
+    </div>
+
+    <div class="row g-4">
+      <!-- Left Column: 6 Quick Action Tiles -->
+      <div class="col-lg-6">
+        <h5 class="fw-bold mb-3">Quick Health Services</h5>
+        <div class="row g-3">
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-yellow" onclick="goIntake('OPD Appointment')">
+              <div class="tile-title">Book App<br/>ointment</div>
+              <div class="tile-icon text-primary">🩺</div>
+            </div>
+          </div>
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-orange" onclick="goIntake('Video Consult')">
+              <div class="tile-title">Video<br/>Consult</div>
+              <div class="tile-icon">📱</div>
+            </div>
+          </div>
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-green" onclick="goIntake('Tests & OCR Upload')">
+              <div class="tile-title">Tests &<br/>Checkups</div>
+              <div class="tile-icon text-success">🌿</div>
+            </div>
+          </div>
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-blue" onclick="alert('ABDM Health Locker & Advance Deposits Ready')">
+              <div class="tile-title">Advance<br/>Deposits</div>
+              <div class="tile-icon text-primary">💳</div>
+            </div>
+          </div>
+<div class="col-sm-4 col-6">
+  <div class="pastel-tile bg-pastel-purple" onclick="window.location.href='my-records.html'">
+    <div class="tile-title">My<br/>Bookings</div>
+    <div class="tile-icon">📋</div>
+  </div>
+</div>
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-purple" onclick="goIntake('My Bookings')">
+              <div class="tile-title">My<br/>Bookings</div>
+              <div class="tile-icon">📋</div>
+            </div>
+          </div>
+          <div class="col-sm-4 col-6">
+            <div class="pastel-tile bg-pastel-pink" onclick="goIntake('Panchakarma Therapy')">
+              <div class="tile-title">Therapy<br/>Bookings</div>
+              <div class="tile-icon">🧘</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Consult Doctor by Specialty -->
+      <div class="col-lg-6">
+        <div class="specialty-panel h-100">
+          <h5 class="fw-bold mb-3">Consult doctor by specialty</h5>
+          <div class="row g-3">
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Ayurveda')">
+                <div class="fs-2">🌿</div>
+                <div class="spec-name">Ayurveda</div>
+              </div>
+            </div>
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Yoga & Naturopathy')">
+                <div class="fs-2">🧘‍♂️</div>
+                <div class="spec-name">Yoga & Naturopathy</div>
+              </div>
+            </div>
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Unani')">
+                <div class="fs-2">🍯</div>
+                <div class="spec-name">Unani</div>
+              </div>
+            </div>
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Siddha')">
+                <div class="fs-2">🍃</div>
+                <div class="spec-name">Siddha</div>
+              </div>
+            </div>
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Sowa Rigpa')">
+                <div class="fs-2">⛰️</div>
+                <div class="spec-name">Sowa Rigpa</div>
+              </div>
+            </div>
+            <div class="col-sm-4 col-6">
+              <div class="specialty-card" onclick="goIntake('Homoeopathy')">
+                <div class="fs-2">💧</div>
+                <div class="spec-name">Homoeopathy</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    function goIntake(specialty) {
+      localStorage.setItem('selectedSpecialty', specialty);
+      window.location.href = 'case-intake.html';
+    }
+  </script>
+</body>
+</html>

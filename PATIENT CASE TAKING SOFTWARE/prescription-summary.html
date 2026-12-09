@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>e-Prescription &amp; Consultation Summary | Patient Case Taking</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--primary); color: #ffffff; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); }
+    .brand { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { color: #e0f2fe; text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; }
+    nav a:hover, nav a.active { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    main { flex: 1; max-width: 1020px; width: 100%; margin: 0 auto; padding: 26px 24px; }
+    .action-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .btn { padding: 10px 16px; border-radius: 6px; font-size: 0.9rem; font-weight: 600; border: none; cursor: pointer; text-decoration: none; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-navy { background: var(--primary); color: #ffffff; }
+    .btn-navy:hover { background: #0a365c; }
+    .btn-outline { background: #ffffff; color: var(--primary); border: 1px solid var(--border); }
+    .rx-sheet { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 30px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06); }
+    .rx-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 2px solid var(--primary); padding-bottom: 16px; margin-bottom: 18px; }
+    .rx-header h1 { font-size: 1.45rem; color: var(--primary); }
+    .rx-header p { font-size: 0.86rem; color: var(--muted); margin-top: 3px; }
+    .doc-info { text-align: right; font-size: 0.88rem; }
+    .patient-banner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 0.88rem; }
+    @media (max-width: 700px) { .patient-banner { grid-template-columns: repeat(2, 1fr); } }
+    .vitals-row { background: #e0f2fe; color: #0369a1; padding: 10px 14px; border-radius: 6px; font-size: 0.88rem; font-weight: 600; margin-bottom: 18px; }
+    .section-block { margin-bottom: 18px; }
+    .section-block h3 { font-size: 1rem; color: var(--primary); margin-bottom: 6px; border-bottom: 1px solid #e2e8f0; padding-bottom: 4px; }
+    .section-block p { font-size: 0.92rem; line-height: 1.5; color: #1e293b; white-space: pre-line; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; margin-bottom: 12px; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; }
+    th { background: #f8fafc; color: var(--primary); font-weight: 700; }
+    .med-form { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 8px; margin-bottom: 14px; }
+    @media (max-width: 760px) { .med-form { grid-template-columns: 1fr; } }
+    .med-form input, .med-form select { padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.88rem; }
+    .rx-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 28px; padding-top: 16px; border-top: 1px dashed var(--border); font-size: 0.86rem; color: var(--muted); }
+    .sig-box { text-align: right; color: var(--text); }
+    footer { text-align: center; padding: 16px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); background: #ffffff; }
+    @media print {
+      header, .action-bar, .med-form, .no-print, footer { display: none !important; }
+      body { background: #ffffff; }
+      main { padding: 0; max-width: 100%; }
+      .rx-sheet { border: none; box-shadow: none; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — e-Prescription Summary</div>
+    <nav>
+      <a href="doctor-home.html">OPD Triage Queue</a>
+      <a href="clinical-tools.html">Clinical Calculators &amp; Orders</a>
+      <a href="prescription-summary.html" class="active">e-Prescription</a>
+      <a href="role-select.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="action-bar">
+      <a href="doctor-home.html" class="btn btn-outline">← Back to OPD Queue</a>
+      <div style="display:flex;gap:10px;">
+        <button type="button" class="btn btn-primary" onclick="savePrescriptionToLocker()">Save to Patient Health Locker</button>
+        <button type="button" class="btn btn-navy" onclick="window.print()">🖨️ Print / Save PDF e-Prescription</button>
+      </div>
+    </div>
+
+    <section class="rx-sheet">
+      <div class="rx-header">
+        <div>
+          <h1>✚ Patient Case Taking — OPD Clinical Summary</h1>
+          <p>ABDM-Ready Electronic Health Record &amp; Outpatient Prescription</p>
+        </div>
+        <div class="doc-info">
+          <strong id="rxDocName">Dr. R. Karthik, MD</strong><br />
+          Reg ID: <span id="rxDocId">TNMC-2026-84920</span><br />
+          Dept: <span id="rxDept">General Medicine</span><br />
+          Date: <span id="rxDate"></span>
+        </div>
+      </div>
+
+      <div class="patient-banner">
+        <div><strong>Patient Name:</strong> <span id="rxPatName">Meena Sundaram</span></div>
+        <div><strong>Age / Sex:</strong> <span id="rxPatAgeSex">58y / Female</span></div>
+        <div><strong>Case Token:</strong> <span id="rxCaseId">CASE-1045</span></div>
+        <div><strong>ABHA / UHID:</strong> <span id="rxAbhaId">14-8920-4412-9011</span></div>
+      </div>
+
+      <div class="vitals-row" id="rxVitalsRow">
+        BP: 154/96 mmHg | Pulse: 108 bpm | Temp: 98.4 F | SpO2: 93% | Pain Score: 7/10
+      </div>
+
+      <div class="section-block">
+        <h3>1. Chief Complaints &amp; Clinical History</h3>
+        <p id="rxHistory">Symptoms: Chest Pain / Tightness, Shortness of Breath — Substernal chest tightness on exertion for 2 hours.</p>
+      </div>
+
+      <div class="section-block">
+        <h3>2. Provisional Diagnosis / Clinical Impression</h3>
+        <p id="rxDiagnosis">Clinical Evaluation Pending Further Workup</p>
+      </div>
+
+      <div class="section-block">
+        <h3>3. Medications Prescribed (Rx)</h3>
+        <div class="med-form">
+          <input type="text" id="medName" placeholder="Drug Name & Strength (e.g., Tab. Paracetamol 650mg)" />
+          <select id="medFreq">
+            <option value="1-0-1 (Twice Daily)">1-0-1 (Twice Daily)</option>
+            <option value="1-1-1 (Thrice Daily)">1-1-1 (Thrice Daily)</option>
+            <option value="1-0-0 (Morning)">1-0-0 (Morning)</option>
+            <option value="0-0-1 (Night)">0-0-1 (Night)</option>
+            <option value="SOS (As Needed)">SOS (As Needed)</option>
+          </select>
+          <select id="medFood">
+            <option value="After Food">After Food</option>
+            <option value="Before Food">Before Food</option>
+            <option value="With Water">With Water</option>
+          </select>
+          <input type="text" id="medDays" placeholder="Duration (e.g., 5 Days)" />
+          <button type="button" class="btn btn-primary" onclick="addMedication()">+ Add</button>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Medication &amp; Strength</th>
+              <th>Dosage Frequency</th>
+              <th>Instructions</th>
+              <th>Duration</th>
+              <th class="no-print">Action</th>
+            </tr>
+          </thead>
+          <tbody id="rxMedTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-block">
+        <h3>4. Ordered Laboratory &amp; Radiology Investigations</h3>
+        <p id="rxTests">None ordered</p>
+      </div>
+
+      <div class="section-block">
+        <h3>5. Clinical Advice &amp; Follow-Up</h3>
+        <p id="rxAdvice">Follow up after 5 days or earlier if symptoms persist or worsen.</p>
+      </div>
+
+      <div class="rx-footer">
+        <div>
+          Generated via Patient Case Taking Pre-Consultation System<br />
+          DPDP Act 2023 Consent Verified • Valid Digital OPD Summary
+        </div>
+        <div class="sig-box">
+          <strong>___________________________</strong><br />
+          Authorized Physician Signature
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Patient Case Taking Digital Health System • Pre-Consultation Clinical Decision Support Prototype
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="prescription-summary.js"></script>
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Case-Taking Intake | Ministry of Ayush (SIH26047)</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="gov-top-strip py-1">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span>भारत सरकार | <strong>GOVERNMENT OF INDIA</strong></span>
+        <span class="mx-2 opacity-50">|</span>
+        <span>आयुष मंत्रालय | <strong>MINISTRY OF AYUSH</strong></span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button onclick="resizeFont(-1)">A-</button>
+        <button onclick="resizeFont(0)">A</button>
+        <button onclick="resizeFont(1)">A+</button>
+        <button onclick="toggleContrast()">Contrast</button>
+        <select id="langSelect" class="form-select form-select-sm py-0 px-2 bg-dark text-white border-secondary" style="font-size:0.75rem; width:auto;">
+          <option value="en-IN">English</option>
+          <option value="ta-IN">தமிழ் (Tamil)</option>
+          <option value="hi-IN">हिन्दी (Hindi)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <header class="gov-header py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="emblem-circle shadow-sm"><i class="bi bi-bank2 fs-2"></i></div>
+        <div>
+          <div class="text-uppercase fw-bold text-muted" style="font-size: 0.74rem;">Ministry of Ayush • National Ayush Mission (NAM)</div>
+          <h4 class="fw-bold mb-0" style="color: var(--gov-navy);">Pre-Consultation Patient Case-Taking Portal</h4>
+          <small class="text-secondary">Multilingual Voice/Touch Intake & Prescription OCR • <strong>SIH26047</strong></small>
+        </div>
+      </div>
+      <span id="sessionBadge" class="badge bg-light text-dark border px-2 py-2"><i class="bi bi-person-circle"></i> Guest Session</span>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-dark gov-navbar py-0">
+    <div class="container">
+      <div class="collapse navbar-collapse show">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill me-1"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i> Portal Login</a></li>
+          <li class="nav-item"><a class="nav-link active" href="intake.html"><i class="bi bi-clipboard-plus me-1"></i> Patient Case-Taking</a></li>
+          <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-hospital me-1"></i> Physician Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i> About & Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <!-- Form A: Demographics & Consent -->
+    <div class="gov-card mb-4">
+      <div class="gov-card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-person-badge me-2"></i>FORM A: PATIENT REGISTRATION & DPDP ACT 2023 CONSENT</span>
+        <span class="badge bg-secondary">Facility: AYUSH-TN-CBE-01</span>
+      </div>
+      <div class="p-4">
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Patient Full Name <span class="text-danger">*</span></label>
+            <input type="text" id="ptName" class="form-control" value="Ramesh Kumar" />
+          </div>
+          <div class="col-md-2">
+            <label class="form-label fw-semibold">Age <span class="text-danger">*</span></label>
+            <input type="number" id="ptAge" class="form-control" value="48" />
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">Gender <span class="text-danger">*</span></label>
+            <select id="ptGender" class="form-select">
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label fw-semibold">AYUSH / OPD Stream</label>
+            <select id="ptStream" class="form-select">
+              <option value="Ayurveda OPD">Ayurveda OPD</option>
+              <option value="Siddha OPD">Siddha OPD</option>
+              <option value="Unani OPD">Unani OPD</option>
+              <option value="Homoeopathy OPD">Homoeopathy OPD</option>
+              <option value="Integrated Healthcare">Integrated Healthcare</option>
+            </select>
+          </div>
+          <div class="col-md-5">
+            <label class="form-label fw-semibold">14-Digit ABHA ID</label>
+            <input type="text" id="ptAbha" class="form-control" value="91-4829-1047-3321" />
+          </div>
+          <div class="col-md-7">
+            <div class="form-check mt-4 pt-2">
+              <input class="form-check-input" type="checkbox" id="consentCheck" checked />
+              <label class="form-check-label small fw-semibold" for="consentCheck">
+                I grant informed, revocable consent under DPDP Act 2023 for AI-assisted clinical history & OCR structuring.
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form B: Symptom Intake -->
+    <div class="gov-card mb-4">
+      <div class="gov-card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-mic-fill me-2"></i>FORM B: MULTILINGUAL SYMPTOM ELICITATION & AYUSH SCREENING</span>
+        <span class="badge bg-info text-dark">Web Speech / Bhashini ASR</span>
+      </div>
+      <div class="p-4">
+        <div class="p-3 border rounded bg-light mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <label class="fw-bold small mb-0">Describe Symptoms via Voice or Text:</label>
+            <button type="button" class="btn btn-sm btn-danger fw-semibold" onclick="startVoice()">
+              <i class="bi bi-mic-fill"></i> Start Voice Recording
+            </button>
+          </div>
+          <textarea id="voiceText" class="form-control" rows="2">Burning sensation in upper abdomen and sour belching after meals for 4 days, accompanied by mild stiffness in knee joints during morning hours.</textarea>
+          <small id="voiceStatus" class="text-muted">Ready for speech input.</small>
+        </div>
+
+        <label class="fw-bold small mb-2 d-block">Guided Touch Symptom Selection:</label>
+        <div class="row g-2 mb-3">
+          <div class="col-6 col-md-4"><div class="symptom-tile selected" onclick="toggleSymptom(this, 'Amlapitta / Sour Belching', false)">1. Acidity / Sour Belching</div></div>
+          <div class="col-6 col-md-4"><div class="symptom-tile selected" onclick="toggleSymptom(this, 'Sandhishoola / Morning Joint Stiffness', false)">2. Morning Joint Stiffness</div></div>
+          <div class="col-6 col-md-4"><div class="symptom-tile" onclick="toggleSymptom(this, 'Jwara / Fever & Body Ache', false)">3. Fever / Body Ache</div></div>
+          <div class="col-6 col-md-4"><div class="symptom-tile" onclick="toggleSymptom(this, 'Daurbalya / Fatigue', false)">4. Fatigue & Weakness</div></div>
+          <div class="col-6 col-md-4"><div class="symptom-tile red-flag" onclick="toggleSymptom(this, 'Severe Chest Pain & Sweating', true)">⚠️ Severe Chest Pain (Red-Flag)</div></div>
+          <div class="col-6 col-md-4"><div class="symptom-tile red-flag" onclick="toggleSymptom(this, 'Acute Shortness of Breath', true)">⚠️ Shortness of Breath (Red-Flag)</div></div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Duration</label>
+            <select id="symDuration" class="form-select">
+              <option>1–2 Days</option>
+              <option selected>4 Days</option>
+              <option>1–2 Weeks</option>
+              <option>More than 1 Month</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Agni (Digestive Fire)</label>
+            <select id="ayushAgni" class="form-select">
+              <option>Sama Agni (Normal)</option>
+              <option selected>Tikshna Agni (Hyperacidity / Sharp)</option>
+              <option>Manda Agni (Sluggish)</option>
+              <option>Vishama Agni (Irregular)</option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Koshtha (Bowel Habit)</label>
+            <select id="ayushKoshtha" class="form-select">
+              <option selected>Madhyama Koshtha (Normal)</option>
+              <option>Krura Koshtha (Constipated)</option>
+              <option>Mridu Koshtha (Loose / Frequent)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form C: Prescription OCR -->
+    <div class="gov-card">
+      <div class="gov-card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-file-earmark-medical me-2"></i>FORM C: PREVIOUS PRESCRIPTION & LAB REPORT OCR</span>
+        <span class="badge bg-dark">Tesseract OCR v5</span>
+      </div>
+      <div class="p-4">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <label class="form-label fw-semibold">Upload Scanned Prescription / Lab Report (JPG, PNG, PDF)</label>

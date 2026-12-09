@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physician Sign In | Patient Case Taking — Clinical OPD Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #059669;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      background: #dc2626;
+      padding: 5px 12px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      max-width: 1100px;
+      width: 100%;
+      margin: 32px auto;
+      gap: 32px;
+      padding: 0 20px;
+      align-items: center;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+    }
+    .info-panel h1 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+    .info-panel p {
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .feature-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+    .feature-list li {
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      border-left: 4px solid var(--accent);
+    }
+    .login-card {
+      background: var(--card);
+      padding: 32px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+    .login-card h2 {
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+    .login-card .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.98rem;
+      margin-bottom: 16px;
+      background: #ffffff;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: #0a365c;
+    }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 16px;
+      font-size: 0.88rem;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — Clinical OPD Portal</div>
+    <div class="badge">Emergency: 108 | Triage Desk</div>
+  </header>
+
+  <main>
+    <section class="info-panel">
+      <h1>Physician &amp; Specialist Workspace</h1>
+      <p>Access live OPD patient queues, AI-structured SOAP pre-consultation summaries, vital signs, and red-flag triage alerts.</p>
+      <ul class="feature-list">
+        <li>✔ Instant Structured History &amp; OCR Lab Review</li>
+        <li>✔ Automated Red-Flag Symptom &amp; Vitals Prioritization</li>
+        <li>✔ Rapid Digital e-Prescription &amp; Diagnostic Ordering</li>
+      </ul>
+    </section>
+
+    <section class="login-card">
+      <h2>Physician Sign In</h2>
+      <p class="sub">Enter your Medical Council ID and assigned OPD department</p>
+
+      <form id="doctorLoginForm">
+        <label for="doctorName">Physician Name</label>
+        <input type="text" id="doctorName" placeholder="e.g., Dr. R. Karthik, MD" required />
+
+        <label for="doctorId">NMC / State Medical Registration ID</label>
+        <input type="text" id="doctorId" placeholder="e.g., TNMC-2026-84920" required />
+
+        <label for="department">OPD Department</label>
+        <select id="department" required>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="ENT (Otolaryngology)">ENT (Otolaryngology)</option>
+          <option value="Dermatology">Dermatology</option>
+          <option value="Obstetrics & Gynecology">Obstetrics &amp; Gynecology</option>
+        </select>
+
+        <label for="doctorPin">Access PIN / Password</label>
+        <input type="password" id="doctorPin" placeholder="Enter 4-digit PIN (Demo: 1234)" required />
+
+        <button type="submit" class="btn">Access OPD Clinical Dashboard →</button>
+      </form>
+
+      <div class="links">
+        <a href="role-select.html">← Switch Role</a>
+        <a href="doctor-home.html">Quick Demo Login →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Patient Case Taking Digital Health System • Pre-Consultation Clinical Decision Support Prototype
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('doctorLoginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      localStorage.setItem('doctorName', document.getElementById('doctorName').value);
+      localStorage.setItem('doctorId', document.getElementById('doctorId').value);
+      localStorage.setItem('doctorDepartment', document.getElementById('department').value);
+      window.location.href = 'doctor-home.html';
+    });
+  </script>
+</body>
+</html>

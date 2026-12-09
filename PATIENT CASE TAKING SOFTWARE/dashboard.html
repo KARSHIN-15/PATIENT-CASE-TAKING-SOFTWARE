@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physician OPD Dashboard | Ministry of Ayush (SIH26047)</title>
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link href="https://jsdelivr.net" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="gov-top-strip py-1">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span>भारत सरकार | <strong>GOVERNMENT OF INDIA</strong></span>
+        <span class="mx-2 opacity-50">|</span>
+        <span>आयुष मंत्रालय | <strong>MINISTRY OF AYUSH</strong></span>
+      </div>
+      <div class="d-flex align-items-center gap-2">
+        <button onclick="resizeFont(-1)">A-</button>
+        <button onclick="resizeFont(0)">A</button>
+        <button onclick="resizeFont(1)">A+</button>
+        <button onclick="toggleContrast()">Contrast</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="gov-header py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-3">
+        <div class="emblem-circle shadow-sm"><i class="bi bi-bank2 fs-2"></i></div>
+        <div>
+          <div class="text-uppercase fw-bold text-muted" style="font-size: 0.74rem;">Ministry of Ayush • National Ayush Mission (NAM)</div>
+          <h4 class="fw-bold mb-0" style="color: var(--gov-navy);">Physician OPD Clinical Decision Support Dashboard</h4>
+          <small class="text-secondary">Structured Pre-Consultation Case Summary • <strong>SIH26047</strong></small>
+        </div>
+      </div>
+      <span id="sessionBadge" class="badge bg-light text-dark border px-2 py-2"><i class="bi bi-person-circle"></i> Physician View</span>
+    </div>
+  </header>
+
+  <nav class="navbar navbar-expand-lg navbar-dark gov-navbar py-0">
+    <div class="container">
+      <div class="collapse navbar-collapse show">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill me-1"></i> Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i> Portal Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="intake.html"><i class="bi bi-clipboard-plus me-1"></i> Patient Case-Taking</a></li>
+          <li class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="bi bi-hospital me-1"></i> Physician Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html"><i class="bi bi-info-circle me-1"></i> About & Guidelines</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <!-- Red-Flag Alert Banner -->
+    <div id="redFlagBanner" class="alert alert-danger border-danger d-none align-items-center gap-3 mb-3 shadow-sm">
+      <i class="bi bi-exclamation-octagon-fill fs-3"></i>
+      <div>
+        <strong class="d-block">URGENT CLINICAL TRIAGE ALERT: RED-FLAG SYMPTOM DETECTED</strong>
+        <small id="redFlagDetails">Immediate physician attention required prior to routine queue.</small>
+      </div>
+    </div>
+
+    <div class="gov-card">
+      <div class="gov-card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <span><i class="bi bi-clipboard2-pulse me-2"></i>OFFICIAL OPD PRE-CONSULTATION CASE SUMMARY</span>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-primary" id="editBtn" onclick="toggleEdit()">
+            <i class="bi bi-pencil-square"></i> Edit Summary
+          </button>
+          <button class="btn btn-sm btn-success fw-semibold" onclick="verifyRecord()">
+            <i class="bi bi-patch-check"></i> Physician Verify & Lock
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4">
+        <table class="table table-bordered table-sm small mb-4">
+          <tbody>
+            <tr class="table-light">
+              <th width="18%">Patient Name</th>
+              <td width="32%" id="dName">Ramesh Kumar</td>
+              <th width="18%">Age / Gender</th>
+              <td width="32%" id="dAgeGender">48 Years / Male</td>
+            </tr>
+            <tr>
+              <th>ABHA Health ID</th>
+              <td id="dAbha">91-4829-1047-3321</td>
+              <th>OPD Department</th>
+              <td id="dStream">Ayurveda OPD</td>
+            </tr>
+            <tr class="table-light">
+              <th>DPDP Consent</th>
+              <td><span class="badge bg-success">Verified (Revocable)</span></td>
+              <th>OPD Token & Date</th>
+              <td id="dDate">OPD-2026-047 | Today</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100 bg-light">
+              <h6 class="fw-bold text-primary border-bottom pb-2">1. Standardized Clinical History</h6>
+              <p class="small mb-2"><strong>Chief Complaints:</strong> <span id="dComplaints">Amlapitta / Sour Belching, Sandhishoola / Morning Joint Stiffness (4 Days)</span></p>
+              <p class="small mb-2"><strong>History of Present Illness (HPI):</strong> <span id="dHpi">Burning sensation in upper abdomen and sour belching after meals for 4 days, accompanied by mild stiffness in knee joints during morning hours.</span></p>
+              <p class="small mb-2"><strong>Past History & Medications (OCR):</strong> <span id="dPast">Mild Gastritis (Amlapitta) & Early Osteoarthritis. Meds: Avipattikar Churna 3g BD, Pantoprazole 40mg OD.</span></p>
+              <p class="small mb-0 text-danger"><strong>Known Allergies:</strong> <span id="dAllergies">Penicillin (Documented hypersensitivity)</span></p>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="border rounded p-3 h-100" style="background-color: #f0fdf4;">
+              <h6 class="fw-bold text-success border-bottom pb-2">2. AYUSH Dashavidha Pariksha Assessment</h6>
+              <table class="table table-sm table-borderless small mb-0">
+                <tr><th width="38%">Prakriti (Constitution):</th><td>Pitta-Vata Pradhan</td></tr>
+                <tr><th>Vikriti (Dosha State):</th><td>Pitta Vriddhi, Vata Prakopa</td></tr>
+                <tr><th>Agni (Digestive Fire):</th><td id="dAgni">Tikshna Agni (Hyperacidity / Sharp)</td></tr>
+                <tr><th>Koshtha (Bowel Habit):</th><td id="dKoshtha">Madhyama Koshtha (Normal)</td></tr>
+                <tr><th>Sara & Samhanana:</th><td>Madhyama (Moderate tissue & build)</td></tr>
+                <tr><th>Vaya (Age Stage):</th><td>Madhyama Vaya (48 Years)</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="verifyAlert" class="alert alert-success mt-3 mb-0 d-none small fw-bold">
+          <i class="bi bi-check-circle-fill me-1"></i> RECORD LOCKED: Case summary verified by Attending Medical Officer and synced to ABDM FHIR Sandbox.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="gov-footer py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-0">Ministry of Ayush, Government of India • Smart India Hackathon (SIH26047) • Sri Krishna College of Engineering and Technology</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    let editing = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('dDate').innerText = `OPD-2026-047 | ${new Date().toLocaleDateString('en-IN')}`;
+      const raw = localStorage.getItem('ayushCaseData');
+      if (raw) {
+        const data = JSON.parse(raw);
+        document.getElementById('dName').innerText = data.name;
+        document.getElementById('dAgeGender').innerText = `${data.age} Years / ${data.gender}`;
+        document.getElementById('dAbha').innerText = data.abha;
+        document.getElementById('dStream').innerText = data.stream;
+        document.getElementById('dComplaints').innerText = `${data.symptoms.join(', ')} (${data.duration})`;
+        document.getElementById('dHpi').innerText = data.hpi;
+        document.getElementById('dAgni').innerText = data.agni;
+        document.getElementById('dKoshtha').innerText = data.koshtha;
+
+        if (data.redFlags && data.redFlags.length > 0) {
+          const banner = document.getElementById('redFlagBanner');
+          banner.classList.remove('d-none');
+          banner.classList.add('d-flex');
+          document.getElementById('redFlagDetails').innerText = `Flagged Urgent Symptoms: ${data.redFlags.join(', ')} — Immediate triage advised.`;
+        }
+      }
+    });
+
+    function toggleEdit() {
+      editing = !editing;
+      ['dComplaints', 'dHpi', 'dPast', 'dAllergies'].forEach(id => {
+        const el = document.getElementById(id);
+        el.contentEditable = editing;
+        el.classList.toggle('bg-white', editing);
+        el.classList.toggle('border', editing);
+        el.classList.toggle('px-1', editing);
+      });
+      document.getElementById('editBtn').innerHTML = editing
+        ? '<i class="bi bi-save"></i> Save Changes'
+        : '<i class="bi bi-pencil-square"></i> Edit Summary';
+    }
+
+    function verifyRecord() {
+      document.getElementById('verifyAlert').classList.remove('d-none');
+    }
+  </script>
+</body>
+</html>

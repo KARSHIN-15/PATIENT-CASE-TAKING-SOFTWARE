@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient OPD Dashboard | Patient Case Taking — Clinical Intake Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #059669;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav a {
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 28px 24px;
+    }
+    .welcome-banner {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .welcome-banner h1 {
+      font-size: 1.45rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .welcome-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .quick-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover {
+      background: #e2e8f0;
+    }
+    .section-title {
+      font-size: 1.2rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+    .dept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .dept-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 600px) {
+      .dept-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .dept-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .dept-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 10px 22px rgba(15, 76, 129, 0.1);
+    }
+    .dept-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .dept-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: #e0f2fe;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+    }
+    .dept-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .dept-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .dept-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--success);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — Patient OPD Portal</div>
+    <nav>
+      <a href="patient-home.html" class="active">OPD Departments</a>
+      <a href="case-intake.html">New Case Intake</a>
+      <a href="my-records.html">My Health Locker</a>
+      <a href="role-select.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="welcome-banner">
+      <div>
+        <h1>Welcome, <span id="displayPatientId">Guest Patient</span></h1>
+        <p>ABDM Health ID Linked • Select an outpatient department below to start your pre-consultation clinical intake.</p>
+      </div>
+      <div class="quick-actions">
+        <a href="my-records.html" class="btn btn-outline">View Health Locker &amp; Consent</a>
+        <a href="case-intake.html" class="btn btn-primary">+ Start General Intake</a>
+      </div>
+    </section>
+
+    <h2 class="section-title">Select Outpatient Department (OPD)</h2>
+    <p class="section-sub">Choose the clinical specialty for your visit to load tailored symptom prompts and triage screening.</p>
+
+    <section class="dept-grid">
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">🩺</div>
+            <h3>General Medicine</h3>
+          </div>
+          <p>Fever, infections, fatigue, diabetes, hypertension, thyroid, and general internal medicine consultations.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block A • Floor 1</span><span>Wait: ~15 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('General Medicine')">Select Department →</button>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">❤️</div>
+            <h3>Cardiology</h3>
+          </div>
+          <p>Chest discomfort, palpitations, shortness of breath, blood pressure management, and ECG/Echo reviews.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block B • Floor 2</span><span>Wait: ~20 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('Cardiology')">Select Department →</button>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">🦴</div>
+            <h3>Orthopedics</h3>
+          </div>
+          <p>Joint pain, backache, fractures, sprains, arthritis, and musculoskeletal injury evaluations.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block A • Ground</span><span>Wait: ~18 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('Orthopedics')">Select Department →</button>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">👶</div>
+            <h3>Pediatrics</h3>
+          </div>
+          <p>Child fever, cough, immunization schedules, growth monitoring, and pediatric nutritional care.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block C • Floor 1</span><span>Wait: ~12 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('Pediatrics')">Select Department →</button>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">👂</div>
+            <h3>ENT (Otolaryngology)</h3>
+          </div>
+          <p>Ear pain, hearing loss, sinusitis, sore throat, tonsillitis, vertigo, and nasal allergies.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block B • Floor 1</span><span>Wait: ~10 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('ENT (Otolaryngology)')">Select Department →</button>
+        </div>
+      </article>
+
+      <article class="dept-card">
+        <div>
+          <div class="dept-header">
+            <div class="dept-icon">🔬</div>
+            <h3>Dermatology</h3>
+          </div>
+          <p>Skin rashes, eczema, acne, fungal infections, hair fall, and allergic skin reactions.</p>
+        </div>
+        <div>
+          <div class="dept-meta"><span>● OPD Block C • Floor 2</span><span>Wait: ~14 mins</span></div>
+          <button class="btn btn-primary" style="width:100%;" onclick="startIntake('Dermatology')">Select Department →</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    Patient Case Taking Digital Health System • Pre-Consultation Clinical Decision Support Prototype
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const savedId = localStorage.getItem('patientId');
+    if (savedId) {
+      document.getElementById('displayPatientId').textContent = savedId;
+    }
+
+    function startIntake(department) {
+      localStorage.setItem('selectedDepartment', department);
+      window.location.href = 'case-intake.html';
+    }
+  </script>
+</body>

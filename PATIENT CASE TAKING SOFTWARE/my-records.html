@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Health Locker &amp; Consent | Patient Case Taking — Clinical Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --success: #059669;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+    header { background: var(--primary); color: #ffffff; padding: 14px 32px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12); }
+    .brand { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    nav { display: flex; align-items: center; gap: 18px; }
+    nav a { color: #e0f2fe; text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 6px 12px; border-radius: 6px; }
+    nav a:hover, nav a.active { background: rgba(255, 255, 255, 0.16); color: #ffffff; }
+    main { flex: 1; max-width: 1180px; width: 100%; margin: 0 auto; padding: 28px 24px; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 24px; }
+    .page-header h1 { font-size: 1.55rem; color: var(--primary); }
+    .page-header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+    .btn { padding: 10px 18px; border-radius: 6px; font-size: 0.92rem; font-weight: 600; text-decoration: none; cursor: pointer; border: none; display: inline-block; }
+    .btn-primary { background: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-danger { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-success { background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
+    .btn-success:hover { background: #d1fae5; }
+    .dpdp-panel { background: var(--card); border: 1px solid var(--border); border-left: 5px solid var(--primary); border-radius: 10px; padding: 20px 24px; margin-bottom: 26px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .dpdp-panel h2 { font-size: 1.12rem; color: var(--primary); margin-bottom: 4px; }
+    .dpdp-panel p { font-size: 0.88rem; color: var(--muted); max-width: 720px; line-height: 1.5; }
+    .records-list { display: grid; gap: 20px; }
+    .record-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 22px 24px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); }
+    .record-top { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0; margin-bottom: 16px; }
+    .record-title { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .record-title h3 { font-size: 1.18rem; color: var(--primary); }
+    .badge { padding: 4px 10px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+    .badge-dept { background: #e0f2fe; color: var(--primary); }
+    .badge-flag { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .badge-consent-on { background: #ecfdf5; color: var(--success); border: 1px solid #a7f3d0; }
+    .badge-consent-off { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
+    .record-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .vitals-strip { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 16px; text-align: center; }
+    @media (max-width: 700px) { .vitals-strip { grid-template-columns: repeat(2, 1fr); } }
+    .vital-item span { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .vital-item strong { font-size: 1rem; color: var(--text); }
+    .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; font-size: 0.9rem; }
+    @media (max-width: 760px) { .detail-grid { grid-template-columns: 1fr; } }
+    .detail-box { background: #f8fafc; padding: 12px 14px; border-radius: 8px; border-left: 3px solid var(--accent); }
+    .detail-box strong { display: block; color: var(--primary); margin-bottom: 4px; font-size: 0.85rem; }
+    .record-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+    footer { text-align: center; padding: 16px; font-size: 0.84rem; color: var(--muted); border-top: 1px solid var(--border); background: #ffffff; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — My Health Locker</div>
+    <nav>
+      <a href="patient-home.html">OPD Departments</a>
+      <a href="case-intake.html">New Case Intake</a>
+      <a href="my-records.html" class="active">My Health Locker</a>
+      <a href="role-select.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <div>
+        <h1>ABDM Personal Health Locker &amp; Clinical Summaries</h1>
+        <p>Linked ID: <strong id="lockerPatientId">WALKIN-OPD</strong> • Manage your submitted OPD intake briefs and DPDP data consent</p>
+      </div>
+      <a href="case-intake.html" class="btn btn-primary">+ Submit New OPD Case</a>
+    </div>
+
+    <section class="dpdp-panel">
+      <div>
+        <h2>🛡️ DPDP Act 2023 Granular Consent Control</h2>
+        <p>Under the Digital Personal Data Protection Act 2023, you retain full ownership of your clinical summaries and OCR medical records. Revoking consent immediately blocks external OPD dashboard access until re-authorized.</p>
+      </div>
+      <div>
+        <button type="button" class="btn btn-danger" onclick="setAllConsent(false)">Revoke All OPD Access</button>
+        <button type="button" class="btn btn-success" onclick="setAllConsent(true)" style="margin-left:8px;">Grant Active Consent</button>
+      </div>
+    </section>
+
+    <section class="records-list" id="recordsContainer"></section>
+  </main>
+
+  <footer>
+    Patient Case Taking Digital Health System • Pre-Consultation Clinical Decision Support Prototype
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="my-records.js"></script>
+</body>
+</html>

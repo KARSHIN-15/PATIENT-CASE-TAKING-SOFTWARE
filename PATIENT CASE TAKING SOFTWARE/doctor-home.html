@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physician OPD Dashboard | Patient Case Taking — Clinical Portal</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --accent: #0284c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --success: #059669;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 14px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    nav a {
+      color: #e0f2fe;
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    main {
+      flex: 1;
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 24px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .top-bar h1 {
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .top-bar p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    select {
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 26px;
+    }
+    @media (max-width: 850px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+      border-top: 4px solid var(--accent);
+    }
+    .stat-card.danger {
+      border-top-color: var(--danger);
+    }
+    .stat-card.success {
+      border-top-color: var(--success);
+    }
+    .stat-card span {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .stat-card strong {
+      display: block;
+      font-size: 1.8rem;
+      color: var(--text);
+      margin-top: 6px;
+    }
+    .queue-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .queue-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .queue-header h2 {
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 13px 12px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    tr:hover {
+      background: #f8fafc;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .badge-urgent {
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+    .badge-routine {
+      background: #e0f2fe;
+      color: var(--primary);
+    }
+    .badge-locked {
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background: #0369a1;
+    }
+    .btn-navy {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-navy:hover {
+      background: #0a365c;
+    }
+    .btn-outline {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    /* Modal Styling */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal {
+      background: #ffffff;
+      border-radius: 12px;
+      max-width: 820px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .modal-top h3 {
+      font-size: 1.25rem;
+      color: var(--primary);
+    }
+    .vitals-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+    .soap-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 650px) {
+      .soap-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .soap-grid label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 5px;
+    }
+    .soap-grid textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">✚ Patient Case Taking — Physician OPD Dashboard</div>
+    <nav>
+      <a href="doctor-home.html" class="active">OPD Triage Queue</a>
+      <a href="clinical-tools.html">Clinical Calculators &amp; Orders</a>
+      <a href="prescription-summary.html">e-Prescription</a>
+      <a href="role-select.html">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="top-bar">
+      <div>
+        <h1>Welcome, <span id="docNameDisplay">Dr. R. Karthik, MD</span></h1>
+        <p>Medical Reg ID: <strong id="docIdDisplay">TNMC-2026-84920</strong> • Active Department: <strong id="docDeptDisplay">General Medicine</strong></p>
+      </div>
+      <div class="filter-group">
+        <label for="deptFilter" style="font-size:0.88rem;font-weight:600;">Filter Queue:</label>
+        <select id="deptFilter" onchange="renderQueue()">
+          <option value="ALL">All OPD Departments</option>
+          <option value="General Medicine">General Medicine</option>
+          <option value="Cardiology">Cardiology</option>
+          <option value="Orthopedics">Orthopedics</option>
+          <option value="Pediatrics">Pediatrics</option>
+          <option value="ENT (Otolaryngology)">ENT (Otolaryngology)</option>
+          <option value="Dermatology">Dermatology</option>
+        </select>
+        <a href="clinical-tools.html" class="btn btn-navy">Open Clinical Tools</a>
+      </div>
+    </div>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>Total Pre-Screened Cases</span>
+        <strong id="statTotal">0</strong>
+      </div>
+      <div class="stat-card danger">
+        <span>Red-Flag Triage Alerts</span>
+        <strong id="statUrgent" style="color:var(--danger);">0</strong>
+      </div>
+      <div class="stat-card success">
+        <span>DPDP Consent Active</span>
+        <strong id="statConsented" style="color:var(--success);">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>Avg. Intake Time Saved</span>
+        <strong>4.2 mins</strong>
+      </div>
+    </section>
+
+    <section class="queue-card">
+      <div class="queue-header">
+        <h2>Live Pre-Consultation OPD Patient Queue</h2>
+        <span style="font-size:0.85rem;color:var(--muted);">Sorted by Triage Priority &amp; Arrival</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Token ID</th>
+              <th>Patient Details</th>
+              <th>OPD Department</th>
+              <th>Triage Status</th>
+              <th>Chief Complaints &amp; Vitals</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="queueTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editable SOAP Clinical Brief Modal -->
+  <div class="modal-backdrop" id="soapModal">
+    <div class="modal">
+      <div class="modal-top">

@@ -1,0 +1,89 @@
+/* Dedicated Login Page Styling (login.css) */
+
+/* Role Switcher Tabs (Citizen ABHA vs. Medical Officer) */
+.nav-tabs {
+  border-bottom: 2px solid #cbd5e1;
+}
+
+.nav-tabs .nav-link {
+  color: #475569;
+  background-color: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-bottom: none;
+  margin-right: 4px;
+  border-radius: 4px 4px 0 0;
+  padding: 10px 18px;
+  font-size: 0.9rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.nav-tabs .nav-link:hover {
+  background-color: #e2e8f0;
+  color: var(--gov-navy);
+}
+
+.nav-tabs .nav-link.active {
+  background-color: var(--gov-blue);
+  color: #ffffff;
+  border-color: var(--gov-blue);
+}
+
+/* Official Form Inputs */
+#patientForm .form-control,
+#patientForm .form-select,
+#doctorForm .form-control,
+#doctorForm .form-select {
+  border: 1.5px solid #94a3b8;
+  border-radius: 4px;
+  padding: 9px 12px;
+  font-size: 0.92rem;
+}
+
+#patientForm .form-control:focus,
+#patientForm .form-select:focus,
+#doctorForm .form-control:focus,
+#doctorForm .form-select:focus {
+  border-color: var(--gov-blue);
+  box-shadow: 0 0 0 0.2rem rgba(22, 67, 126, 0.2);
+}
+
+/* Security CAPTCHA Box */
+.captcha-box {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 800;
+  letter-spacing: 5px;
+  font-size: 1.2rem;
+  background: repeating-linear-gradient(
+    45deg,
+    #e2e8f0,
+    #e2e8f0 10px,
+    #f8fafc 10px,
+    #f8fafc 20px
+  );
+  border: 1.5px dashed #64748b;
+  padding: 6px 16px;
+  border-radius: 4px;
+  user-select: none;
+  color: #0a2540;
+  text-decoration: line-through;
+  text-decoration-color: rgba(15, 23, 42, 0.35);
+}
+
+/* Login Submit Buttons */
+#patientForm .btn-primary {
+  background-color: var(--gov-blue);
+  border-color: var(--gov-blue);
+}
+
+#patientForm .btn-primary:hover {
+  background-color: var(--gov-navy);
+}
+
+#doctorForm .btn-success {
+  background-color: var(--ayush-green);
+  border-color: var(--ayush-green);
+}
+
+#doctorForm .btn-success:hover {
+  background-color: #0f5132;
+}
